@@ -87,6 +87,7 @@ def build_agent(model_name: str):
         api_key=os.getenv("OPENROUTER_API_KEY"),
         base_url="https://openrouter.ai/api/v1",
         temperature=0.3,
+        max_tokens=int(os.getenv("MAX_TOKENS", "1000")),
         streaming=True,
         default_headers={
             "HTTP-Referer": "http://localhost:8080",
